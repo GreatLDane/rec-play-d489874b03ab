@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Recursion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#03040c">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#03040c;color:#eaffff;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Nunito","Segoe UI",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}#tx{pointer-events:none}
+.ui{position:fixed;pointer-events:none;text-shadow:0 0 12px #4cf8}
+#xp{left:0;top:0;height:4px;background:#40ffa0;box-shadow:0 0 12px #40ffa0;width:0;transition:width .15s}
+#hud{top:calc(env(safe-area-inset-top) + 12px);left:calc(env(safe-area-inset-left) + 16px);right:calc(env(safe-area-inset-right) + 16px);display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+#score{font-size:26px}#depth{font-size:15px;opacity:.75;text-align:right;line-height:1.35}
+.tr{display:flex;gap:9px;justify-content:flex-end;margin:4px 3px 7px}.tr i{width:13px;height:13px;transform:rotate(45deg);border:1.5px solid #bff;background:linear-gradient(135deg,#ff7a52 var(--f),transparent var(--f))}.tr .now{box-shadow:0 0 12px #ff7a52}
+#ban{left:0;right:0;top:21%;text-align:center;font-size:18px;line-height:1.5;padding:0 24px;opacity:0;transition:opacity .4s}#ban.on{opacity:1}#ban b{font-size:34px;letter-spacing:.06em}
+#win{background:#03040c99}#win h2{font-size:min(9vw,54px);margin:0;font-weight:300;letter-spacing:.05em}
+#chain{top:calc(env(safe-area-inset-top) + 46px);left:calc(env(safe-area-inset-left) + 16px);font-weight:800;font-size:22px;color:#ffe08a;opacity:0;transition:opacity .2s;transform-origin:left}
+#tip{left:0;right:0;bottom:17%;text-align:center;font-size:20px;font-weight:600;padding:0 28px;opacity:0;transition:opacity .5s}#tip.on{opacity:1}
+.full{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;gap:10px}.full.on{display:flex}
+#title{justify-content:flex-start;padding-top:max(13vh,40px)}#title .go{position:absolute;left:0;right:0;bottom:max(12vh,30px);margin:0}
+#title h1{font-size:min(14.5vw,96px);letter-spacing:.1em;text-indent:.1em;margin:0;font-weight:200;text-shadow:0 0 26px #38e8ff,0 0 70px #7a4cff}
+.soft{opacity:.8;font-size:18px;line-height:1.5}.go{margin-top:26px;font-size:20px;font-weight:700;animation:b 1.6s ease-in-out infinite}@keyframes b{50%{opacity:.35}}
+#draft{background:#03040cb8;gap:14px}#cards{display:flex;gap:14px;width:100%;max-width:860px;justify-content:center}
+.card{flex:1;max-width:270px;min-height:150px;padding:18px 16px;border-radius:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 11%,#060816 92%);color:#fff;font:inherit;text-align:left;display:flex;flex-direction:column;gap:7px;opacity:0;transform:translateY(26px);animation:in .28s forwards;cursor:pointer}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}@keyframes in{to{opacity:1;transform:none}}.card.sel{box-shadow:0 0 0 3px #fff,0 0 34px var(--c)}
+.card b{font-size:21px;color:var(--c)}.card span{font-size:16px;line-height:1.35}.card i{font-style:normal;font-size:14px;opacity:.75;margin-top:auto}
+@media (max-width:640px){#cards{flex-direction:column}.card{max-width:none;min-height:96px;padding:14px 16px}}
+#end{background:#03040ca8}#end h2{font-size:54px;margin:0;font-weight:800;font-variant-numeric:tabular-nums}.new{color:#ffe08a;font-weight:700;font-size:18px;max-width:420px}
+</style></head><body><canvas id="gl"></canvas><canvas id="tx"></canvas>
+<div id="xp" class="ui"></div><div id="hud" class="ui"><div id="score"></div><div id="depth"></div></div><div id="chain" class="ui"></div><div id="ban" class="ui"></div><div id="tip" class="ui"></div>
+<div id="title" class="full on"><h1>RECURSION</h1><div class="soft">Draw a loop around them.<br>Break five serpents to reach the bottom.</div><div class="go">touch to start</div><div class="soft" id="rec"></div></div>
+<div id="draft" class="full"><div class="soft" style="font-weight:700">Choose one</div><div id="cards"></div></div>
+<div id="win" class="full"><h2>You reached the bottom</h2><div class="soft" id="wsum"></div><div class="soft">There is more underneath.</div><div class="go">touch to keep falling</div></div>
+<div id="end" class="full"><div class="soft" id="why"></div><h2 id="fin"></h2><div class="soft" id="sum"></div><div class="new" id="new"></div><div class="go">touch to go again</div></div>
+<script type="module" src="main.js"></script></body></html>
